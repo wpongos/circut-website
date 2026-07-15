@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+
+{% block title %}circut mini — details{% endblock %}
+
+{% block extra_head %}
+<style>
+    :root {
+        --text-main: #1d1d1f;
+        --text-muted: #6e6e73;
+        --card-bg: #ffffff;
+        --accent-blue: #0071e3;
+    }
+
+    body {
+        background-color: #f5f5f7;
+        color: var(--text-main);
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+        margin: 0;
+    }
+
+    .detail-container {
+        max-width: 900px;
+        margin: 80px auto 100px auto;
+        padding: 0 20px;
+        box-sizing: border-box;
+    }
+
+    .detail-header {
+        text-align: center;
+        margin-bottom: 48px;
+    }
+
+    .detail-badge {
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-transform: lowercase;
+        color: #f56300;
+        margin-bottom: 8px;
+    }
+
+    .detail-title {
+        font-size: 3.5rem;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        margin: 0 0 12px 0;
+    }
+
+    .detail-subtitle {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        font-weight: 500;
+        max-width: 540px;
+        margin: 0 auto 32px auto;
+        line-height: 1.4;
+    }
+
+    .cta-group {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .buy-btn {
+        background-color: var(--accent-blue);
+        color: #fff;
+        text-decoration: none;
+        padding: 12px 28px;
+        border-radius: 980px;
+        font-size: 0.95rem;
+        font-weight: 600;
+    }
+
+    .hero-media {
+        background-color: #ffffff;
+        border-radius: 24px;
+        padding: 60px 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+        margin-bottom: 60px;
+    }
+
+    .hero-media img {
+        max-width: 320px;
+        width: 100%;
+        height: auto;
+    }
+
+    /* Specs Grid Section */
+    .specs-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 20px;
+    }
+
+    .spec-card {
+        background-color: var(--card-bg);
+        border-radius: 20px;
+        padding: 32px 28px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.02);
+    }
+
+    .spec-card h3 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 0 0 8px 0;
+    }
+
+    .spec-card p {
+        font-size: 0.95rem;
+        color: var(--text-muted);
+        margin: 0;
+        line-height: 1.5;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="detail-container">
+    <div class="detail-header">
+        <div class="detail-badge">circut mini</div>
+        <h1 class="detail-title">built for performance.</h1>
+        <p class="detail-subtitle">a silent, compact system configured for edge computing, local server hosting, and
+            rapid prototyping.</p>
+
+        <div class="cta-group">
+            <a href="/store" class="buy-btn">Buy from $69.99</a>
+        </div>
+    </div>
+
+    <div class="hero-media">
+        <img src="{{ url_for('static', filename='raspberry-pi-pcb.svg') }}" alt="circut mini internal hardware">
+    </div>
+
+    <div class="specs-grid">
+        <div class="spec-card">
+            <h3>quad-core processing</h3>
+            <p>powered by 64-bit arm architecture for reliable multi-threaded tasks with low power draw.</p>
+        </div>
+        <div class="spec-card">
+            <h3>configurable memory</h3>
+            <p>choose from 1GB up to 16GB RAM modules depending on your workload overhead.</p>
+        </div>
+        <div class="spec-card">
+            <h3>high-speed bus interfaces</h3>
+            <p>integrated dual micro-HDMI outputs, high-speed USB 3.0, and gigabit ethernet connectivity.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

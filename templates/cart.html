@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+
+{% block title %}Your Bag — Circut{% endblock %}
+
+{% block extra_head %}
+<style>
+    :root {
+        --text-main: #1d1d1f;
+        --text-muted: #6e6e73;
+        --accent-blue: #0071e3;
+    }
+
+    body {
+        background-color: #f5f5f7;
+        color: var(--text-main);
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+        margin: 0;
+    }
+
+    .cart-container {
+        max-width: 800px;
+        margin: 60px auto 100px auto;
+        padding: 0 20px;
+        box-sizing: border-box;
+    }
+
+    .cart-header {
+        border-bottom: 1px solid #d2d2d7;
+        padding-bottom: 24px;
+        margin-bottom: 32px;
+    }
+
+    .cart-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .cart-items {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .cart-item {
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .item-info h3 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin: 0 0 6px 0;
+    }
+
+    .item-specs {
+        font-size: 0.95rem;
+        color: var(--text-muted);
+        margin: 0 0 8px 0;
+    }
+
+    .item-addons {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        margin: 0;
+    }
+
+    .item-right {
+        text-align: right;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 12px;
+    }
+
+    .item-price {
+        font-size: 1.3rem;
+        font-weight: 700;
+    }
+
+    .remove-btn {
+        background: none;
+        border: none;
+        color: #ff3b30;
+        font-size: 0.85rem;
+        cursor: pointer;
+        padding: 0;
+    }
+
+    .empty-cart {
+        text-align: center;
+        padding: 60px 0;
+        color: var(--text-muted);
+    }
+
+    .checkout-summary {
+        margin-top: 40px;
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .checkout-btn {
+        background-color: var(--accent-blue);
+        color: white;
+        padding: 14px 28px;
+        border-radius: 980px;
+        text-decoration: none;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="cart-container">
+    <div class="cart-header">
+        <h1 class="cart-title">Review your Bag</h1>
+    </div>
+
+    <div id="cart-content"></div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const cartContent = document.getElementById("cart-content");
+        let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+
+        function renderCart() {
+            if (cart.length === 0) {
+                cartContent.innerHTML = `
+                    <div class="empty-cart">
+                        <h2>Your Bag is empty.</h2>
+                        <p><a href="/store" style="color: var(--accent-blue);">Continue shopping</a></p>
+                    </div>
+                `;
+                return;
+            }
+
+            let total = 0;
+            let itemsHTML = '<div class="cart-items">';
+
+            cart.forEach((item, index) => {
+                total += item.price;
+                const addonsText = item.addons && item.addons.length > 0 ? `Add-ons: ${item.addons.join(', ')}` : 'No extra accessories';
+
+                itemsHTML += `
+                    <div class="cart-item">
+                        <div class="item-info">
+                            <h3>${item.name}</h3>
+                            <p class="item-specs">${item.ram} • ${item.storage}</p>
+                            <p class="item-addons">${addonsText}</p>
+                        </div>
+                        <div class="item-right">
+                            <span class="item-price">$${item.price.toFixed(2)}</span>
+                            <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            itemsHTML += '</div>';
+
+            itemsHTML += `
+                <div class="checkout-summary">
+                    <div>
+                        <span style="color: var(--text-muted); font-size: 0.9rem;">Total</span>
+                        <div style="font-size: 1.8rem; font-weight: 800;">$${total.toFixed(2)}</div>
+                    </div>
+                    <button class="checkout-btn" onclick="alert('Proceeding to Checkout!')">Check Out</button>
+                </div>
+            `;
+
+            cartContent.innerHTML = itemsHTML;
+        }
+
+        window.removeItem = function (index) {
+            cart.splice(index, 1);
+            localStorage.setItem("cart", JSON.stringify(cart));
+            renderCart();
+        };
+
+        renderCart();
+    });
+</script>
+{% endblock %}
